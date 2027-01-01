@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindSignal — Student Wellbeing Predictor</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="mark"></span> MindSignal</div>
+  <nav><a href="#predict">Predictor</a><a href="#about">About Model</a><a class="gh" href="#">GitHub ↗</a></nav>
+</header>
+
+<section class="intro">
+  <p class="eyebrow">STUDENT WELLBEING · ML PROJECT</p>
+  <h1>How is a student<br><em>really</em> doing?</h1>
+  <div class="intro-row">
+    <p>We estimate a mental health score from everyday habits — sleep, study, screen time and stress. Built with a trained scikit-learn model served through FastAPI.</p>
+    <div class="meta"><span><b>Model</b> Regression</span><span><b>API</b> FastAPI</span><span><b>Output</b> Score / 10</span></div>
+  </div>
+</section>
+
+<main id="predict" class="wrap">
+<form id="predict-form" class="form-card" novalidate>
+
+  <div class="section-head"><span>01</span><h2>Profile</h2></div>
+  <div class="grid">
+    <div class="field"><label>Age</label><input id="age" name="age" type="number" placeholder="21"><small class="error-msg"></small></div>
+    <div class="field"><label>Gender</label><select id="gender" name="gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select><small class="error-msg"></small></div>
+
+    <div class="field"><label>Country</label>
+      <select id="country" name="country">
+        <option value="">Select country</option>
+        <option>India</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Germany</option><option>France</option><option>Spain</option><option>Italy</option><option>Netherlands</option><option>Sweden</option><option>Norway</option><option>Denmark</option><option>Finland</option><option>Ireland</option><option>Switzerland</option><option>Belgium</option><option>Austria</option><option>Poland</option><option>Portugal</option><option>Greece</option><option>Turkey</option><option>Russia</option><option>Ukraine</option><option>Brazil</option><option>Mexico</option><option>Argentina</option><option>Chile</option><option>Colombia</option><option>Peru</option><option>South Africa</option><option>Nigeria</option><option>Kenya</option><option>Egypt</option><option>Morocco</option><option>UAE</option><option>Saudi Arabia</option><option>Qatar</option><option>Pakistan</option><option>Bangladesh</option><option>Sri Lanka</option><option>Nepal</option><option>China</option><option>Japan</option><option>South Korea</option><option>Singapore</option><option>Malaysia</option><option>Indonesia</option><option>Thailand</option><option>Vietnam</option><option>Philippines</option><option>New Zealand</option><option>Other</option>
+      </select><small class="error-msg"></small></div>
+
+    <div class="field"><label>Academic level</label><select id="academic_level" name="academic_level"><option value="">Select level</option><option>High School</option><option>Undergraduate</option><option>Graduate</option></select><small class="error-msg"></small></div>
+  </div>
+
+  <div class="section-head"><span>02</span><h2>Phone &amp; social media</h2></div>
+  <div class="grid">
+    <div class="field"><label>Most used platform</label><select id="most_used_platform" name="most_used_platform"><option value="">Select platform</option><option>Instagram</option><option>YouTube</option><option>WhatsApp</option><option>TikTok</option><option>Twitter</option><option>Facebook</option><option>Snapchat</option><option>LinkedIn</option><option>Reddit</option><option>Telegram</option></select><small class="error-msg"></small></div>
+    <div class="field"><label>Purpose of use</label><select id="purpose_of_use" name="purpose_of_use"><option value="">Select purpose</option><option>Entertainment</option><option>Education</option><option>Socializing</option><option>News</option><option>Work</option></select><small class="error-msg"></small></div>
+    <div class="field"><label>Avg. daily usage <span>hours</span></label><input id="avg_daily_usage_hours" name="avg_daily_usage_hours" type="number" step="0.1" placeholder="5.5"><small class="error-msg"></small></div>
+    <div class="field"><label>Daily unlocks</label><input id="daily_unlocks" name="daily_unlocks" type="number" placeholder="85"><small class="error-msg"></small></div>
+  </div>
+
+  <div class="section-head"><span>03</span><h2>Daily routine</h2></div>
+  <div class="grid">
+    <div class="field"><label>Study hours <span>/ day</span></label><input id="study_hours" name="study_hours" type="number" step="0.1" placeholder="4"><small class="error-msg"></small></div>
+    <div class="field"><label>Physical activity <span>hours</span></label><input id="physical_activity_hours" name="physical_activity_hours" type="number" step="0.1" placeholder="1"><small class="error-msg"></small></div>
+    <div class="field"><label>Sleep <span>hours / night</span></label><input id="sleep_hours_per_night" name="sleep_hours_per_night" type="number" step="0.1" placeholder="7"><small class="error-msg"></small></div>
+    <div class="field"><label>Stress level</label>
+      <div id="stress_level_group" class="seg">
+        <button type="button" class="seg-btn" data-value="Low">Low</button>
+        <button type="button" class="seg-btn" data-value="Medium">Medium</button>
+        <button type="button" class="seg-btn" data-value="High">High</button>
+      </div>
+      <input type="hidden" id="stress_level" name="stress_level"><small class="error-msg"></small>
+    </div>
+  </div>
+
+  <button id="submit-btn" type="submit">Get my score <span>→</span></button>
+  <p class="note">This is a student project for learning. It is not a medical diagnosis.</p>
+</form>
+
+<aside class="panel">
+  <p class="panel-label">YOUR RESULT</p>
+
+  <div id="state-idle">
+    <div class="placeholder">—<small>/ 10</small></div>
+    <h3>Nothing here yet.</h3>
+    <p>Fill the form on the left. Your score, and what it means, will show up in this panel.</p>
+    <ul><li><span>Below 4</span> Strained</li><li><span>4 to 7</span> Balanced</li><li><span>Above 7</span> Strong</li></ul>
+  </div>
+
+  <div id="state-loading" hidden><div class="loader"></div><h3>Reading the signal…</h3><p>Running your inputs through the model.</p></div>
+
+  <div id="state-result" hidden>
+    <svg viewBox="0 0 240 150" class="gauge"><g class="gauge-ticks"></g><path d="M20 140 A100 100 0 0 1 220 140" class="track"/><path id="gauge-fill" d="M20 140 A100 100 0 0 1 220 140" class="fill"/></svg>
+    <div class="score"><span id="score-number">0.00</span><small>/ 10</small></div>
+    <h3 id="score-band"></h3><p id="score-context"></p>
+    <button id="reset-btn" class="ghost">Check again</button>
+  </div>
+
+  <div id="state-error" hidden><h3 id="error-label"></h3><p id="error-copy"></p><button id="error-retry-btn" class="ghost">Try again</button></div>
+
+  <div id="about" class="panel-foot">Python · FastAPI · scikit-learn<br>Trained on student lifestyle data</div>
+</aside>
+</main>
+
+<footer><span>MindSignal</span><span>Designed &amp; built as an ML project</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
