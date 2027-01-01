@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from typing import Literal
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 model = joblib.load('Mental_Health_Model.pkl')
 top_countries = ['Other','India','USA','Canada','Australia','UK','Germany','Mexico','Turkey','France']
@@ -46,7 +47,15 @@ class PredictionResponse(BaseModel):
 
 @app.get('/')
 def greet():
-    return {'Check your stress'}
+    return FileResponse('index.html')
+
+@app.get('/style.css')
+def get_css():
+    return FileResponse('style.css')
+
+@app.get('/script.js')
+def get_js():
+    return FileResponse('script.js')
 
 
 @app.post('/predict', response_model=PredictionResponse) #6.77777
