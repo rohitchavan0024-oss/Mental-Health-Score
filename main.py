@@ -18,8 +18,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-#A first Pydantic Model
 class StudentData(BaseModel):
     age                     : int = Field(..., ge=10, le=100)
     gender                  : Literal['Male', 'Female']
@@ -34,16 +32,8 @@ class StudentData(BaseModel):
     sleep_hours_per_night   : float = Field(..., ge=0, le=24)
     stress_level            : Literal['Medium', 'Low', 'Very High', 'High']
 
-
-
-
-# Describe what we send back
 class PredictionResponse(BaseModel):
     predicted_mental_health_score:float
-    #6.777777 -> float
-
-
-
 
 @app.get('/')
 def greet():
